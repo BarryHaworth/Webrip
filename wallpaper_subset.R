@@ -12,6 +12,9 @@ PROJECT_DIR <- "c:/R/Webrip"
 FULL_DIR    <- "e:/wallpaperscraft/1920x1200"
 SUB_DIR     <- "e:/wallpaperscraft/1920x1200 subset"
 
+FULL_DIR    <- "H:/Pictures/wallpapers/1920x1080"
+SUB_DIR     <- "H:/Pictures/wallpapers/1920x1080 subset"
+
 # Read the contents of the full directory and the subset directory
 
 full_list <- data.frame(file=list.files(FULL_DIR))
@@ -22,12 +25,12 @@ sub_list  <- data.frame(file=list.files(SUB_DIR))
 full_keys <- full_list %>% separate(file,c("key1","key2","key3","key4","key5","key6","key7","key8","key9","key10"),sep="_")
 full_keys <- cbind(full_list,full_keys)
 full_melt  <- melt(full_keys,id=1,value.name="keyword",na.rm=TRUE) %>% 
-              select(-"variable") %>% filter(keyword != "1920x1200.jpg") %>% arrange(file)
+              select(-"variable") %>% filter(keyword != "1920x1080.jpg") %>% arrange(file)
 
 sub_keys  <- sub_list %>% separate(file,c("key1","key2","key3","key4","key5","key6","key7","key8","key9","key10"),sep="_")
 sub_keys  <- cbind(sub_list,sub_keys)
 sub_melt  <- melt(sub_keys,id=1,value.name="keyword",na.rm=TRUE) %>% 
-             select(-"variable") %>% filter(keyword != "1920x1200.jpg") %>% arrange(file)
+             select(-"variable") %>% filter(keyword != "1920x1080.jpg") %>% arrange(file)
 
 full_key_count <- full_melt %>% count(keyword) %>% arrange(-n) %>% filter(n>1)
 sub_key_count  <- sub_melt  %>% count(keyword) %>% arrange(-n) %>% filter(n>1)
@@ -52,8 +55,8 @@ keywords <- as.vector(keywords$keyword)
 
 # Given a list of keywords, copy files from full to subset
 #keywords <- c("trees","tree","forest","mountains","flowers","bouquet","sky","sunset")
-#keywords <- c("stars","planet","kaleidoscope","planets","satellite","eclipse","asteroids")
-# keywords <- c("rose","flower","mountain","coffee","abstraction","blur")
+keywords <- c("stars","planet","kaleidoscope","planets","satellite","eclipse","asteroids")
+# keywords <- c("rose","flower","mountain","coffee","abstraction","abstract","blur")
 # keywords <- c("sea","flower","leaves")
 # keywords <- c("future","koala","koalas","lines","line")
 # keywords <- c("sun","sunny","sunrise","sunlight")
