@@ -6,6 +6,8 @@
 # https://wallpaperswide.com/download/mirror_of_the_mountains_lake_reflections-wallpaper-3840x1080.jpg
 #
 # 26/12/2025 UPDATE to make the common folder ~/pictures/wallpaper
+# 27/06/2026 UPDATE web site seemingly no longer allows download.  Getting messages: Remote File Does not Exist
+#  - fixed this.  Remote file names had changed.
 
 library(rvest)
 library(dplyr)
@@ -40,8 +42,9 @@ rip_url <- function(url){
 
 start <- 1
 #stop  <- 10
-stop  <- 126 # Total for A96 
+stop  <- 192 # Total for A96 
 #stop  <- 840 # for dual screen As at 12/12/2025 
+#stop  <- 926 # for dual screen As at 27/06/2026
 #stop <- 1034 # for res = 3440x1440
 
 if (file.exists(paste0(PROJECT_DIR,"/wallpaperswide-",res,".RData"))){
@@ -90,9 +93,9 @@ for (i in 1:nrow(wallpaperswide)){
   dir.create(paste0(FILE_DIR,"/",res),showWarnings = FALSE)
   thumbnail <- wallpaperswide$thumbnail[i]
   # Get the address for the resolution we want
-  image_name <- strsplit(thumbnail,'[/]')[[1]][5]
-  image_name <- sub('t1',res,image_name)
-  image_res  <- paste0('https://wallpaperswide.com/download/',image_name)
+  thumb_name <- strsplit(thumbnail,'[/]')[[1]][5]
+  image_name <- sub('t1',res,thumb_name)
+  image_res  <- paste0('https://wallpaperswide.com/download/',sub('t1',paste0("wallpaper-",res),thumb_name))
   
   if (file.exists(paste0(FILE_DIR,"/",res,"/",image_name))){
     print(paste("File",paste0(FILE_DIR,"/",image_name),"Already Exists"))

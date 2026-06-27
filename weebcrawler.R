@@ -5,6 +5,7 @@
 # the RSS link.  This version will start at chapter 1 and crawl it to get the list of chapters.
 
 # Still needs work.
+# Made an attempt.  Can't resolve the "next" button.
 
 library(rvest)
 library(dplyr)
@@ -16,26 +17,29 @@ PROJECT_DIR <- "c:/R/Webrip/Manga4Life"
 BOOK_DIR    <- "g:/books/comics/Manga4Life"
 
 # test
-manga <-'One-Piece'
-home <- 'https://weebcentral.com/series/01J76XY7E9FNDZ1DBBM6PBJPFK/One-Piece'
-rss <- 'https://weebcentral.com/series/01J76XY7E9FNDZ1DBBM6PBJPFK/rss'
-page1 <- 'https://weebcentral.com/chapters/01J76XYYR7VK2XCSHBZT8BZ4C2'
+#manga <-'One-Piece'
+#home <- 'https://weebcentral.com/series/01J76XY7E9FNDZ1DBBM6PBJPFK/One-Piece'
+#rss <- 'https://weebcentral.com/series/01J76XY7E9FNDZ1DBBM6PBJPFK/rss'
+#page1 <- 'https://weebcentral.com/chapters/01J76XYYR7VK2XCSHBZT8BZ4C2'
 
-webpage <- read_html(home)
-chapter_list <- xml_attrs(html_nodes(webpage,'#chapter-list'))
+manga <- 'ObservationLogFiance'
+page1 <- 'https://weebcentral.com/chapters/01J76XZ7JAESXNQ0DFPHVT2X6H'
 
+webpage <- read_html(page1)
+next_page <- xml_attrs(html_nodes(webpage,'span'))
+print(next_page)
 
 chapterlist <- function(url){
   
 }
 
-manga4rip <- function(manga,rss){
+manga4rip <- function(manga,page1){
   FILE_DIR    <- paste0(PROJECT_DIR,"/",manga)
   dir.create(PROJECT_DIR, showWarnings = FALSE)  # Create directory if it doesn't exist
   dir.create(FILE_DIR,    showWarnings = FALSE)  # Create directory if it doesn't exist
   
   homepage <- home
-  feed <- tidyfeed(rss,parse_dates = FALSE)
+  feed <- tidyfeed(page1,parse_dates = FALSE)
   # Get the list of chapters from the feed
   chapters <- feed %>% 
     select(item_title,item_link) %>% 
