@@ -29,8 +29,8 @@ url <- 'https://wallpaperswide.com/2560x1440-wallpapers-r/page/2'
 
 # Set D/L Resolution
 #res <- "1080x2400"   # Oppo a96/ Ulefone Resolution
-#res <- "3840x1080"   # Dual Screen Resolution
-res <- "2560x1440" # QHD Resolution (new desktop computer - Quad HD)
+res <- "3840x1080"   # Dual Screen Resolution
+#res <- "2560x1440" # QHD Resolution (new desktop computer - Quad HD)
 
 rip_url <- function(url){
   webpage  <- read_html(url)
@@ -46,8 +46,9 @@ start <- 1
 #stop  <- 192 # Total for A96 
 #stop  <- 840 # for dual screen As at 12/12/2025 
 #stop  <- 926 # for dual screen As at 27/06/2026
+stop  <- 990 # for dual screen As at 01/01/2027
 #stop <- 1277 # for res = 3440x1440
-stop <- 4495 # for res = 2560x1440
+#stop <- 4495 # for res = 2560x1440
 
 
 if (file.exists(paste0(PROJECT_DIR,"/wallpaperswide-",res,".RData"))){
@@ -82,7 +83,8 @@ links <- wallpaperswide %>%
            into = c("var1","var2","var3","var4","image_name"),
            sep="/") %>%
   mutate(image_name=sub('t1',res,image_name),
-         link=paste0('https://wallpaperswide.com/download/',image_name) ) %>% select(link)
+         link=paste0('https://wallpaperswide.com/download/',image_name) ) %>% 
+  select(link)
 
 keywords <- "(moon|earth|space|rocket|star|planet|mars|robot|scifi|frog)"
 
