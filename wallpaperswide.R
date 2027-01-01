@@ -17,19 +17,20 @@ library(tidyr)
 library(data.table)
 
 PROJECT_DIR <- "c:/R/Webrip"
-#FILE_DIR    <- "h:/pictures/wallpaperswide"
-FILE_DIR    <- "h:/pictures/wallpapers"
+#FILE_DIR    <- "d:/pictures/wallpaperswide"
+FILE_DIR    <- "d:/pictures/wallpapers"
 dir.create(FILE_DIR,showWarnings = FALSE)
 
 # Test URL
 url <- 'https://wallpaperswide.com/page/2'
-url <- 'https://wallpaperswide.com/3840x1080-wallpapers-r/page/2' # select the resolution wanted
 url <- 'https://wallpaperswide.com/1080x2400-wallpapers-r/page/2'
+url <- 'https://wallpaperswide.com/3840x1080-wallpapers-r/page/2' # select the resolution wanted
+url <- 'https://wallpaperswide.com/2560x1440-wallpapers-r/page/2' 
 
 # Set D/L Resolution
-res <- "1080x2400"   # Oppo a96/ Ulefone Resolution
+#res <- "1080x2400"   # Oppo a96/ Ulefone Resolution
 #res <- "3840x1080"   # Dual Screen Resolution
-#res <- "3440x1440"
+res <- "2560x1440" # QHD Resolution (new desktop computer - Quad HD)
 
 rip_url <- function(url){
   webpage  <- read_html(url)
@@ -42,10 +43,12 @@ rip_url <- function(url){
 
 start <- 1
 #stop  <- 10
-stop  <- 192 # Total for A96 
+#stop  <- 192 # Total for A96 
 #stop  <- 840 # for dual screen As at 12/12/2025 
 #stop  <- 926 # for dual screen As at 27/06/2026
-#stop <- 1034 # for res = 3440x1440
+#stop <- 1277 # for res = 3440x1440
+stop <- 4495 # for res = 2560x1440
+
 
 if (file.exists(paste0(PROJECT_DIR,"/wallpaperswide-",res,".RData"))){
   load(paste0(PROJECT_DIR,"/wallpaperswide-",res,".RData"))  # Load the data file if it exists
@@ -71,7 +74,7 @@ for (i in start:stop){
 
 save(wallpaperswide,file=paste0(PROJECT_DIR,"/wallpaperswide-",res,".RData"))
 
-# Filter list for the desired resolution?
+# Filter list for the desired resolution? - Do not need this if we extract desired resultion in the first place.
 
 # create image links
 links <- wallpaperswide %>% 
